@@ -1,6 +1,6 @@
 # 操作対応の編成プレビュー
 
-現在の `sdc02.zip` は本編と操作対応版のフォントを収録しています。[SDC02 の素材と寸法](https://github.com/KurumiServer/SDC02/tree/0ae04551ebad52ce8ba7e758210c81074191182b/tools/formation) を使い、同リポジトリで `python3 tools/pack.py`、`python3 tools/formation.py` の順に実行します。対応するソースとハッシュはルートの resource-pack.json に記録しています。
+現在の `sdc02.zip` は本編と操作対応版のフォントを収録しています。[SDC02 の素材と寸法](https://github.com/KurumiServer/SDC02/tree/bb16ab8479e731b8610c9640633ccfc4032661a5/tools/ui/board) を使い、同リポジトリで `python3 tools/pack.py`、`python3 tools/formation.py` の順に実行します。対応するソースとハッシュはルートの resource-pack.json に記録しています。
 
 以下は旧版 v0.4.1 の記録です。現在のパックへの手動統合は不要です。
 
