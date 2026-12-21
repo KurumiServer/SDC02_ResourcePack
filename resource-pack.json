@@ -1,9 +1,9 @@
 {
   "format_version": 1,
   "source_repository": "KurumiServer/SDC02",
-  "source_commit": "bb16ab8479e731b8610c9640633ccfc4032661a5",
+  "source_commit": "c258831ed1e6a47990ccb0fb35b15fc19752306c",
   "filename": "sdc02.zip",
-  "url": "https://raw.githubusercontent.com/KurumiServer/SDC02_ResourcePack/preview/guild-formation/sdc02.zip",
+  "url": "https://raw.githubusercontent.com/KurumiServer/SDC02_ResourcePack/main/sdc02.zip",
   "sha1": "14adb7d6cd41d4c183bc73d7b52840b362690eeb",
   "sha256": "c5282d8c461a30361ff4b6051c42f4ff8a74b4cf4c7e1d79a2ad36a0f8beb0c5"
 }
