@@ -1,0 +1,21 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "sdc02:font/mini.png",
+      "ascent": 7,
+      "height": 7,
+      "chars": [
+        "0123456789",
+        "+-×÷%=/.!:",
+        "↑↓←→±−★♥?,"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        " ": 3
+      }
+    }
+  ]
+}
