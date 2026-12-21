@@ -1,6 +1,10 @@
 # 操作対応の編成プレビュー
 
-現在の `sdc02.zip` は本編と、酒場での雇用・所持金・予想利子に対応したギルド編成プレビュー用のフォントを収録しています。`resource-pack.json` の `source_commit` に対応する JAR（翻訳キー `sdc02.preview.guild.balance`）を使用してください。
+[`resource-pack.json`](../resource-pack.json) の `source_commit` に対応する JAR と [配布パック](../sdc02.zip)（翻訳キー `sdc02.guild.rarity`）を組み合わせ、`/sdc02-mockup` で確認できます。
+
+通常枠は★1が茶、★2が銀、★3が金です。アイコン右上の旗の線は強化1で1本、強化2で2本です。募集札は未強化が茶、強化1が銀、強化2が金です。
+
+![歌使いを選択した編成プレビュー](preview.png)
 
 以下は旧版 v0.4.1 の記録です。現在のパックへの手動統合は不要です。
 
