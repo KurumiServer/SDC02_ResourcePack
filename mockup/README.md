@@ -1,6 +1,6 @@
 # 操作対応の編成プレビュー
 
-現在の `sdc02.zip` は本編と操作対応版のフォントを収録しています。[SDC02 の素材と寸法](https://github.com/KurumiServer/SDC02/tree/c258831ed1e6a47990ccb0fb35b15fc19752306c/tools/ui/board) を使い、同リポジトリで `python3 tools/pack.py`、`python3 tools/formation.py` の順に実行します。対応するソースとハッシュはルートの resource-pack.json に記録しています。
+現在の `sdc02.zip` は本編とギルド編成用のフォントを収録しています。編成プレビューには `sdc02.preview.guild.details` 対応の JAR を使用してください。今回のパックは SDC02 の未コミットの変更を含むため、`resource-pack.json` にビルド元の基点を `source_base_commit` として記録しています。
 
 以下は旧版 v0.4.1 の記録です。現在のパックへの手動統合は不要です。
 
