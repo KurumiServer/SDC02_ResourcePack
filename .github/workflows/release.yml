@@ -1,0 +1,63 @@
+name: リリースを作る
+
+# main にある sdc02.zip と resource-pack.json を確かめ、入力した版でリリースを公開する。
+# 版は対応する SDC02 のリリースと同じものを入れる。
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 対応する SDC02 の版（例 0.9.6）
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: main から実行しているか確かめる
+        env:
+          REF: ${{ github.ref }}
+        run: '[ "$REF" = refs/heads/main ] || { echo "::error::main を選んで実行してください"; exit 1; }'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 版を確かめる
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          version=${VERSION#v}
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::版は 0.9.6 の形で入れてください"; exit 1; }
+          # HTTP 404 だけを「まだ無い」とみなす。
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/git/ref/tags/v$version")
+          [ "$code" = 404 ] || { echo "::error::v$version はもうあるか、確かめられません（HTTP $code）"; exit 1; }
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+      - name: パックとハッシュが合うか確かめる
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, sys, zipfile
+          info, data = json.load(open('resource-pack.json', encoding='utf-8')), open('sdc02.zip', 'rb').read()
+          for kind in ('sha1', 'sha256'):
+              if hashlib.new(kind, data).hexdigest() != info[kind]:
+                  sys.exit(f'::error::sdc02.zip と resource-pack.json の {kind} が合いません')
+          with zipfile.ZipFile('sdc02.zip') as pack:
+              if pack.testzip() or 'pack.mcmeta' not in pack.namelist():
+                  sys.exit('::error::sdc02.zip が壊れているか、pack.mcmeta がありません')
+          PY
+      - name: リリースを公開する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # タグのURLは、main のパックが新しくなっても中身が変わらない。
+          printf 'SDC02 %s 用のリソースパックです。`server.properties` に次の値を入れてください。\n\n```properties\nresource-pack=https://raw.githubusercontent.com/%s/%s/sdc02.zip\nresource-pack-sha1=%s\n```\n' \
+            "$TAG" "$GITHUB_REPOSITORY" "$TAG" "$(jq -r .sha1 resource-pack.json)" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" sdc02.zip resource-pack.json \
+            --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
