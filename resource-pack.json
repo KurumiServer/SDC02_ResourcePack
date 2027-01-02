@@ -1,10 +1,10 @@
 {
     "format_version": 1,
     "source_repository": "KurumiServer/SDC02",
-    "source_commit": "64db5dde8e83ee686837706d4a0ee443014d5ee6",
-    "plugin_sha256": "c926ab6e58580269adc00f9e84a66cc6995c01f52c9d4c4943cec8d6d5630e4e",
+    "source_commit": "0746b69d803aec3a5b8c8d8a4c6221ec4444b51f",
+    "plugin_sha256": "6ab4a071aa97545d6dec096df6cf6a915d520a8df7cbf1d69e2c624667c85b73",
     "filename": "sdc02.zip",
     "url": "https://raw.githubusercontent.com/KurumiServer/SDC02_ResourcePack/main/sdc02.zip",
-    "sha1": "72bc6eda49a00ae22cec082f74104bf293fd1492",
-    "sha256": "acebb2714cda002218a209ff4ee3e49ca1a9a5b6551890474f1e50a2302802dc"
+    "sha1": "01a7c671ca317d0da35bb64b19cdfcbb213a9c87",
+    "sha256": "2a5d299796a915b1e32bb87d2d998aede19a8126c5319c691e9571abad2dbd98"
 }
